@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafedra Smart-Murojaat | Web Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --bg-body: #f1f5f9;
+            --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1e293b;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        }
+        .stat-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: #fff;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+        }
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+        }
+        .panel-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            background: #fff;
+        }
+        .table thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .row-urgent {
+            background-color: #fef2f2 !important;
+            border-left: 4px solid #dc2626;
+        }
+        .badge-urgent { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .badge-medium { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-low { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .nav-pills .nav-link {
+            color: #475569;
+            font-weight: 500;
+            border-radius: 10px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark py-3">
+    <div class="container-fluid px-4">
+        <div class="d-flex align-items-center gap-3">
+            <span class="navbar-brand mb-0 h1 fs-4 fw-bold">
+                <i class="bi bi-mortarboard-fill me-2"></i>Kafedra Smart-Murojaat
+            </span>
+            <span class="badge bg-light text-dark d-none d-md-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                <span class="pulse-dot"></span> Real-vaqtli monitoring
+            </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span id="last-updated" class="text-white-50 small me-2 d-none d-sm-inline"></span>
+            <button class="btn btn-outline-light btn-sm" onclick="exportCSV()">
+                <i class="bi bi-download me-1"></i>CSV
+            </button>
+            <button class="btn btn-light btn-sm fw-semibold" onclick="loadData()">
+                <i class="bi bi-arrow-clockwise me-1"></i>Yangilash
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+    
+    <!-- Navigatsiya tablari -->
+    <ul class="nav nav-pills mb-4 gap-2" id="mainTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-dashboard" type="button">
+                <i class="bi bi-speedometer2 me-1"></i>Monitoring va Statistika
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-internal" type="button" onclick="loadInternalTasks()">
+                <i class="bi bi-building me-1"></i>Kafedra ichki ishlari
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-faq" type="button">
+                <i class="bi bi-question-circle me-1"></i>FAQ Ma'lumotnoma
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- TAB 1: ASOSIY DASHBOARD -->
+        <div class="tab-pane fade show active" id="tab-dashboard">
+
+            <!-- Shoshilinch ogohlantirish banneri -->
+            <div id="urgent-banner" class="alert alert-danger d-none align-items-center justify-content-between shadow-sm rounded-3 mb-4" role="alert">
+                <div>
+                    <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                    <strong>Diqqat!</strong> Hozirda <span id="urgent-open-count" class="fw-bold">0</span> ta hal qilinmagan <b>shoshilinch</b> murojaat mavjud.
+                </div>
+                <button class="btn btn-danger btn-sm fw-semibold" onclick="filterOnlyUrgent()">Faqat shoshilinchlarni ko'rish</button>
+            </div>
+
+            <!-- KPI Kartochkalar -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small fw-medium">Jami murojaatlar</div>
+                                <h2 id="stat-total" class="fw-bold mb-0 mt-1 text-primary">0</h2>
+        </div>
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                                <i class="bi bi-chat-dots-fill"></i>
+            </div>
+        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small fw-medium">Shoshilinch (Yuqori)</div>
+                                <h2 id="stat-urgent" class="fw-bold mb-0 mt-1 text-danger">0</h2>
+                            </div>
+                            <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                                <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small fw-medium">Salbiy hissiyot</div>
+                                <h2 id="stat-negative" class="fw-bold mb-0 mt-1 text-warning">0</h2>
+                            </div>
+                            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                                <i class="bi bi-emoji-frown-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small fw-medium">Hal qilinganlar</div>
+                                <h2 id="stat-resolved" class="fw-bold mb-0 mt-1 text-success">0%</h2>
+                            </div>
+                            <div class="stat-icon bg-success bg-opacity-10 text-success">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafiklar -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-5">
+                    <div class="card panel-card p-4 h-100">
+                        <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>Bo'limlar kesimida</h6>
+                        <div style="height: 240px; position: relative;">
+                            <canvas id="chartBolim"></canvas>
+        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card panel-card p-4 h-100">
+                        <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Hissiyot va Muhimlik tahlili</h6>
+                        <div style="height: 240px; position: relative;">
+                            <canvas id="chartHissiyot"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qidiruv va Filtrlar -->
+            <div class="card panel-card p-3 mb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-3">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" id="filter-search" class="form-control" placeholder="ID, talaba yoki matn bo'yicha..." oninput="applyFilters()">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filter-bolim" class="form-select form-select-sm" onchange="applyFilters()">
+                            <option value="">Barcha bo'limlar</option>
+                            <option value="O'quv jarayoni va jadval">O'quv jarayoni va jadval</option>
+                            <option value="Imtihon va baholash">Imtihon va baholash</option>
+                            <option value="Ma'lumotnoma va hujjatlar">Ma'lumotnoma va hujjatlar</option>
+                            <option value="Amaliyot, kurs ishi va BMI">Amaliyot, kurs ishi va BMI</option>
+                            <option value="Shikoyat va takliflar">Shikoyat va takliflar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filter-hissiyot" class="form-select form-select-sm" onchange="applyFilters()">
+                            <option value="">Barcha hissiyotlar</option>
+                            <option value="Salbiy">Salbiy</option>
+                            <option value="Neytral">Neytral</option>
+                            <option value="Ijobiy">Ijobiy</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filter-muhimlik" class="form-select form-select-sm" onchange="applyFilters()">
+                            <option value="">Barcha muhimlik</option>
+                            <option value="Yuqori">Yuqori (shoshilinch)</option>
+                            <option value="O'rta">O'rta</option>
+                            <option value="Past">Past</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filter-holat" class="form-select form-select-sm" onchange="applyFilters()">
+                            <option value="">Barcha holatlar</option>
+                            <option value="Yangi">Yangi 🆕</option>
+                            <option value="Ko'rib chiqilmoqda">Ko'rib chiqilmoqda ⏳</option>
+                            <option value="Hal qilindi">Hal qilindi ✅</option>
+                            <option value="Rad etildi">Rad etildi ❌</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1 text-end">
+                        <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetFilters()" title="Filtrlarni tozalash">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Murojaatlar Jadvali -->
+            <div class="card panel-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold text-secondary">📋 Murojaatlar ro'yxati (<span id="visible-count">0</span>)</h5>
+                </div>
+        <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                                <th>ID / Sana</th>
+                        <th>Talaba</th>
+                        <th>Murojaat matni</th>
+                        <th>Bo'lim</th>
+                        <th>Hissiyot</th>
+                        <th>Muhimlik</th>
+                                <th>Mas'ul / Muddat</th>
+                        <th>Holat</th>
+                                <th>Amal</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr>
+                                <td colspan="9" class="text-center py-5 text-muted">
+                                    <div class="spinner-border spinner-border-sm text-primary me-2"></div>Ma'lumotlar yuklanmoqda...
+                                </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <!-- TAB 2: KAFEDRA ICHKI ISHLARI -->
+        <div class="tab-pane fade" id="tab-internal">
+            <div class="card panel-card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check me-2 text-primary"></i>Kafedra ichki ishlari va qabul jadvali</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Vazifa / Tadbir</th>
+                                <th>Mas'ul shaxs</th>
+                                <th>Muddat / Vaqt</th>
+                                <th>Holat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="internal-body">
+                            <tr><td colspan="5" class="text-center text-muted">Yuklanmoqda...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: FAQ -->
+        <div class="tab-pane fade" id="tab-faq">
+            <div class="card panel-card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-question-circle-fill me-2 text-primary"></i>Talabalar uchun ko'p beriladigan savollar (FAQ)</h5>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">Ma'lumotnoma (spravka) qanday olinadi?</button></h2>
+                        <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">O'qish joyidan ma'lumotnoma HEMIS yoki my.gov.uz orqali yuklab olinadi. Maxsus muhrli hujjatlar 1-3 ish kunida tayyorlanadi.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">Imtihon bahosi bo'yicha apellyatsiya muddati qancha?</button></h2>
+                        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Natija e'lon qilingandan so'ng 24-48 soat ichida bot orqali shoshilinch murojaat yuborilishi lozim.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">BMI va amaliyot hujjatlari kimga topshiriladi?</button></h2>
+                        <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Amaliyot va BMI koordinatori hamda ilmiy rahbarlarga kafedra qabul soatlarida topshiriladi.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HOLATNI TAHRIRLASH MODALI -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Murojaatni boshqarish (<span id="modal-id"></span>)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small text-muted mb-3" id="modal-text"></p>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Holat</label>
+                    <select id="modal-holat" class="form-select">
+                        <option value="Yangi 🆕">Yangi 🆕</option>
+                        <option value="Ko'rib chiqilmoqda ⏳">Ko'rib chiqilmoqda ⏳</option>
+                        <option value="Hal qilindi ✅">Hal qilindi ✅</option>
+                        <option value="Rad etildi ❌">Rad etildi ❌</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Mas'ul</label>
+                    <input type="text" id="modal-masul" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Muddat</label>
+                    <input type="text" id="modal-muddat" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Talabaga izoh (Telegramga boradi)</label>
+                    <textarea id="modal-izoh" class="form-control" rows="2" placeholder="Masalan: Bahongiz qayta tekshirildi va yangilandi."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor qilish</button>
+                <button type="button" class="btn btn-primary" id="saveStatusBtn" onclick="saveStatusUpdate()">
+                    <i class="bi bi-send-check me-1"></i>Saqlash va xabar yuborish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw3_k1Ub3PrPYbD7JmzgWkxt3i2kAKefhIPcRaicUvAw2q-zCdVcb1HkPUtuT8n_KBb/exec";
+
+    let allData = [];
+    let filteredData = [];
+    let chartBolim = null;
+    let chartHissiyot = null;
+    let editModalInstance = null;
+
+    function loadData() {
+        fetch(WEB_APP_URL)
+            .then(r => r.json())
+            .then(data => {
+                if (!Array.isArray(data)) data = [];
+                allData = data;
+                document.getElementById("last-updated").innerText = "Yangilandi: " + new Date().toLocaleTimeString();
+                updateDashboard(allData);
+                applyFilters();
+            })
+            .catch(err => {
+                console.error("Xatolik:", err);
+                document.getElementById("table-body").innerHTML =
+                    `<tr><td colspan="9" class="text-center text-danger py-4">Ma'lumotlarni yuklashda xatolik yuz berdi. Apps Script havolasini va ruxsatlarni tekshiring.</td></tr>`;
+            });
+    }
+
+    function updateDashboard(data) {
+                let total = data.length;
+        let urgent = 0, urgentOpen = 0, negative = 0, resolved = 0;
+        const bolimCounts = {};
+        const hissiyotCounts = { "Ijobiy": 0, "Neytral": 0, "Salbiy": 0 };
+
+        data.forEach(row => {
+            const m = String(row["Muhimlik"] || "");
+            const h = String(row["Hissiyot"] || "");
+            const st = String(row["Holat"] || "");
+            const b = String(row["Bo'lim"] || "Boshqa");
+
+            if (m.includes("Yuqori")) {
+                urgent++;
+                if (!st.includes("Hal qilindi") && !st.includes("Rad etildi")) urgentOpen++;
+            }
+            if (h.includes("Salbiy")) negative++;
+            if (st.includes("Hal qilindi")) resolved++;
+
+            bolimCounts[b] = (bolimCounts[b] || 0) + 1;
+            if (hissiyotCounts[h] !== undefined) hissiyotCounts[h]++;
+        });
+
+        document.getElementById("stat-total").innerText = total;
+        document.getElementById("stat-urgent").innerText = urgent;
+        document.getElementById("stat-negative").innerText = negative;
+        document.getElementById("stat-resolved").innerText = total ? Math.round((resolved / total) * 100) + "%" : "0%";
+
+        const banner = document.getElementById("urgent-banner");
+        if (urgentOpen > 0) {
+            banner.classList.remove("d-none");
+            banner.classList.add("d-flex");
+            document.getElementById("urgent-open-count").innerText = urgentOpen;
+        } else {
+            banner.classList.add("d-none");
+            banner.classList.remove("d-flex");
+        }
+
+        renderCharts(bolimCounts, hissiyotCounts);
+    }
+
+    function renderCharts(bolimCounts, hissiyotCounts) {
+        const ctx1 = document.getElementById("chartBolim").getContext("2d");
+        if (chartBolim) chartBolim.destroy();
+        chartBolim = new Chart(ctx1, {
+            type: "doughnut",
+            data: {
+                labels: Object.keys(bolimCounts),
+                datasets: [{
+                    data: Object.values(bolimCounts),
+                    backgroundColor: ["#2563eb", "#dc2626", "#16a34a", "#f59e0b", "#7c3aed"]
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" } } }
+        });
+
+        const ctx2 = document.getElementById("chartHissiyot").getContext("2d");
+        if (chartHissiyot) chartHissiyot.destroy();
+        chartHissiyot = new Chart(ctx2, {
+            type: "bar",
+            data: {
+                labels: Object.keys(hissiyotCounts),
+                datasets: [{
+                    label: "Murojaatlar soni",
+                    data: Object.values(hissiyotCounts),
+                    backgroundColor: ["#22c55e", "#64748b", "#ef4444"],
+                    borderRadius: 8
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+        });
+    }
+
+    function applyFilters() {
+        const q = document.getElementById("filter-search").value.toLowerCase();
+        const b = document.getElementById("filter-bolim").value;
+        const h = document.getElementById("filter-hissiyot").value;
+        const m = document.getElementById("filter-muhimlik").value;
+        const st = document.getElementById("filter-holat").value;
+
+        filteredData = allData.filter(row => {
+            const textMatch = !q ||
+                String(row["ID"] || "").toLowerCase().includes(q) ||
+                String(row["Foydalanuvchi"] || "").toLowerCase().includes(q) ||
+                String(row["Murojaat matni"] || "").toLowerCase().includes(q);
+            const bolimMatch = !b || String(row["Bo'lim"] || "") === b;
+            const hissiyotMatch = !h || String(row["Hissiyot"] || "").includes(h);
+            const muhimlikMatch = !m || String(row["Muhimlik"] || "").includes(m);
+            const holatMatch = !st || String(row["Holat"] || "").includes(st);
+            return textMatch && bolimMatch && hissiyotMatch && muhimlikMatch && holatMatch;
+        });
+
+        renderTable(filteredData);
+    }
+
+    function filterOnlyUrgent() {
+        document.getElementById("filter-muhimlik").value = "Yuqori";
+        applyFilters();
+    }
+
+    function resetFilters() {
+        document.getElementById("filter-search").value = "";
+        document.getElementById("filter-bolim").value = "";
+        document.getElementById("filter-hissiyot").value = "";
+        document.getElementById("filter-muhimlik").value = "";
+        document.getElementById("filter-holat").value = "";
+        applyFilters();
+    }
+
+    function renderTable(rows) {
+        const tbody = document.getElementById("table-body");
+        document.getElementById("visible-count").innerText = rows.length;
+        tbody.innerHTML = "";
+
+        if (rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-muted">Mos murojaatlar topilmadi</td></tr>`;
+            return;
+        }
+
+        rows.slice().reverse().forEach(row => {
+            const id = row["ID"] || "—";
+            const sana = row["Sana"] ? String(row["Sana"]).slice(0, 16) : "";
+            const user = row["Foydalanuvchi"] || "Noma'lum";
+            const matn = row["Murojaat matni"] || row["text"] || "";
+            const bolim = row["Bo'lim"] || "";
+            const hissiyot = row["Hissiyot"] || "";
+            const muhimlik = row["Muhimlik"] || "";
+            const masul = row["Mas'ul"] || "Kafedra";
+            const muddat = row["Muddat"] || "—";
+            const holat = row["Holat"] || "Yangi 🆕";
+
+            const isUrgent = muhimlik.includes("Yuqori");
+            const badgeClass = isUrgent ? "badge-urgent" : (muhimlik.includes("Past") ? "badge-low" : "badge-medium");
+
+            const tr = document.createElement("tr");
+            if (isUrgent && !holat.includes("Hal qilindi")) tr.className = "row-urgent";
+
+                    tr.innerHTML = `
+                <td><div class="fw-bold text-primary">${id}</div><small class="text-muted">${sana}</small></td>
+                <td><div class="fw-semibold">${user}</div><small class="text-muted">${row["Username"] || ""}</small></td>
+                <td style="max-width: 280px;">${matn}</td>
+                <td><span class="badge bg-light text-dark border">${bolim}</span></td>
+                        <td>${hissiyot}</td>
+                        <td><span class="badge ${badgeClass}">${muhimlik}</span></td>
+                <td><div class="small fw-medium">${masul}</div><small class="text-muted">${muddat}</small></td>
+                <td><span class="badge bg-primary bg-opacity-75">${holat}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" onclick='openEditModal(${JSON.stringify(row).replace(/'/g, "&#39;")})'>
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+    }
+
+    function openEditModal(row) {
+        document.getElementById("modal-id").innerText = row["ID"] || "";
+        document.getElementById("modal-text").innerText = row["Murojaat matni"] || "";
+        document.getElementById("modal-holat").value = row["Holat"] || "Yangi 🆕";
+        document.getElementById("modal-masul").value = row["Mas'ul"] || "";
+        document.getElementById("modal-muddat").value = row["Muddat"] || "";
+        document.getElementById("modal-izoh").value = row["Izoh"] || "";
+
+        editModalInstance = new bootstrap.Modal(document.getElementById("editModal"));
+        editModalInstance.show();
+    }
+
+    function saveStatusUpdate() {
+        const btn = document.getElementById("saveStatusBtn");
+        btn.disabled = true;
+        btn.innerText = "Saqlanmoqda...";
+
+        const payload = {
+            action: "update_status",
+            id: document.getElementById("modal-id").innerText,
+            holat: document.getElementById("modal-holat").value,
+            masul: document.getElementById("modal-masul").value,
+            muddat: document.getElementById("modal-muddat").value,
+            izoh: document.getElementById("modal-izoh").value
+        };
+
+        fetch(WEB_APP_URL, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json())
+        .then(() => {
+            editModalInstance.hide();
+            loadData();
+        })
+        .catch(err => alert("Saqlashda xatolik: " + err))
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-send-check me-1"></i>Saqlash va xabar yuborish';
+        });
+    }
+
+    function loadInternalTasks() {
+        fetch(WEB_APP_URL + "?action=ichki")
+            .then(r => r.json())
+            .then(items => {
+                const tbody = document.getElementById("internal-body");
+                tbody.innerHTML = "";
+                items.forEach((it, idx) => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td class="fw-semibold">${it["Sarlavha"] || ""}</td>
+                            <td>${it["Mas'ul"] || ""}</td>
+                            <td>${it["Muddat"] || ""}</td>
+                            <td><span class="badge bg-info text-dark">${it["Holat"] || ""}</span></td>
+                        </tr>`;
+                });
+            });
+    }
+
+    function exportCSV() {
+        if (!filteredData.length) return alert("Eksport qilish uchun ma'lumot yo'q.");
+        const headers = Object.keys(filteredData[0]);
+        const csvRows = [headers.join(",")];
+        filteredData.forEach(r => {
+            csvRows.push(headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","));
+        });
+        const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "murojaatlar_eksport.csv";
+        link.click();
+    }
+
+    loadData();
+    setInterval(loadData, 15000);
+</script>
+</body>
+</html>

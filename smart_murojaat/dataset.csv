@@ -1,0 +1,141 @@
+﻿text,bolim,hissiyot,muhimlik
+"Dars jadvalida o'zgarish bo'ldimi, ertaga dars qachon boshlanadi?",O'quv jarayoni va jadval,Neytral,O'rta
+"Xona topolmayapmiz, bugungi ma'ruza qaysi auditoriyada bo'ladi?",O'quv jarayoni va jadval,Neytral,O'rta
+"Dars jadvali saytda yangilanmagan, guruhimizning juftliklari ko'rinmayapti.",O'quv jarayoni va jadval,Salbiy,O'rta
+Kafedra o'qituvchilarining qabul kunlari va soatlari qachon?,O'quv jarayoni va jadval,Neytral,Past
+Tanlov fanini almashtirish uchun ariza yozish muddati qachongacha?,O'quv jarayoni va jadval,Neytral,O'rta
+"Bugun 2-parada o'qituvchi kelmadi, dars qoldirildimi yoki ko'chirildimi?",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+"Yangi o'quv yili uchun dars jadvali juda qulay tuzilgan ekan, rahmat!",O'quv jarayoni va jadval,Ijobiy,Past
+Laboratoriya mashg'ulotlari qaysi binoda va nechanchi qavatda o'tiladi?,O'quv jarayoni va jadval,Neytral,Past
+Sirtqi bo'lim talabalari uchun sessiya dars jadvali qachon chiqadi?,O'quv jarayoni va jadval,Neytral,O'rta
+"Hemis tizimida mening fanlarim ro'yxati xato ko'rsatilmoqda, iltimos to'g'rilang.",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+Qayta o'qish (retake) darslari qaysi kunlari va soat nechada bo'ladi?,O'quv jarayoni va jadval,Neytral,O'rta
+"Amaliy mashg'ulotlarimiz juda qiziqarli va tushunarli o'tmoqda, rahmat!",O'quv jarayoni va jadval,Ijobiy,Past
+"Подскажите пожалуйста, во сколько завтра начинается пара по веб-технологиям?",O'quv jarayoni va jadval,Neytral,O'rta
+"В расписании на сайте ошибка, две пары поставили в одно время!",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+Где будет проходить лабораторная работа у группы 210?,O'quv jarayoni va jadval,Neytral,Past
+Когда выйдет новое расписание занятий на весенний семестр?,O'quv jarayoni va jadval,Neytral,O'rta
+"Очень удобное расписание в этом семестре, спасибо кафедре!",O'quv jarayoni va jadval,Ijobiy,Past
+"Преподаватель не пришел на пару, аудитория закрыта, что делать?",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+Could you tell me which room the lecture is in today?,O'quv jarayoni va jadval,Neytral,O'rta
+"There is a schedule conflict in my timetable, two classes overlap!",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+When does the evening shift class start this week?,O'quv jarayoni va jadval,Neytral,Past
+"The new timetable is very well organized, thank you!",O'quv jarayoni va jadval,Ijobiy,Past
+"My elective course is missing from the Hemis schedule, please fix it urgently.",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+What are the consultation hours for the department teachers?,O'quv jarayoni va jadval,Neytral,Past
+Dars jadvalidagi ma'ruza vaqti o'zgardimi?,O'quv jarayoni va jadval,Neytral,O'rta
+Kafedra dars jadvali o'z vaqtida e'lon qilingani uchun katta rahmat.,O'quv jarayoni va jadval,Ijobiy,Past
+"Auditoriyada dars boshlanishiga 20 daqiqa bo'ldi, lekin hech kim yo'q!",O'quv jarayoni va jadval,Salbiy,Yuqori (shoshilinch)
+Magistratura talabalari uchun darslar qaysi vaqtda bo'ladi?,O'quv jarayoni va jadval,Neytral,Past
+"Imtihon baholarim hali chiqmagani uchun juda noroziman, iltimos tekshiring!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+"Bahoyim noto'g'ri qo'yilgan, apellyatsiya arizasini qanday topshiraman?",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Yakuniy nazorat imtihonlari qaysi sanadan boshlanadi?,Imtihon va baholash,Neytral,O'rta
+"Oraliq nazorat ballarim Hemis tizimiga kiritilmay qolibdi, yordam bering!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Qayta topshirish (peresdacha) uchun ruxsatnomani qayerdan olaman?,Imtihon va baholash,Neytral,O'rta
+"Imtihon natijalari juda tez va adolatli e'lon qilindi, rahmat!",Imtihon va baholash,Ijobiy,Past
+"Test savollari dasturdan tashqari tushdi, natijani qayta ko'rib chiqinglar!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Joriy baholash mezonlari haqida ma'lumot bersangiz.,Imtihon va baholash,Neytral,Past
+"Imtihon kuni kasal bo'lib qoldim, boshqa kunga ko'chirish mumkinmi?",Imtihon va baholash,Neytral,Yuqori (shoshilinch)
+"O'qituvchi baholarimni o'z vaqtida qo'yib berdi, juda minnatdorman!",Imtihon va baholash,Ijobiy,Past
+"Hemisda yakuniy imtihon testi ochilmayapti, vaqt tugab boryapti!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Imtihonga kirish uchun minimal ball necha ball etib belgilangan?,Imtihon va baholash,Neytral,Past
+"Мои оценки за экзамен до сих пор не выставлены в систему, проверьте пожалуйста!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Когда начнутся итоговые экзамены и где посмотреть график?,Imtihon va baholash,Neytral,O'rta
+"Хочу подать на апелляцию, оценка по предмету занижена!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Как получить разрешение на пересдачу экзамена?,Imtihon va baholash,Neytral,O'rta
+Спасибо за объективную оценку и быструю проверку экзаменационных работ!,Imtihon va baholash,Ijobiy,Past
+"Во время онлайн-теста произошел сбой системы, не могу зайти на экзамен!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+"My final exam grade is wrong in the system, I want to appeal urgently!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+When will the midterm exam results be published?,Imtihon va baholash,Neytral,O'rta
+What is the passing score for the final exam?,Imtihon va baholash,Neytral,Past
+"The exam organization was great and results came out quickly, thank you!",Imtihon va baholash,Ijobiy,Past
+"I missed my exam due to illness, how can I schedule a retake?",Imtihon va baholash,Neytral,Yuqori (shoshilinch)
+"The Hemis test portal crashed during my exam, please help immediately!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+Yakuniy nazorat jadvali e'lon qilindimi?,Imtihon va baholash,Neytral,O'rta
+Baholarimni oshirish uchun qo'shimcha topshiriq topshirsam bo'ladimi?,Imtihon va baholash,Neytral,O'rta
+"Imtihondan yuqori ball oldim, ustozlarga katta rahmat!",Imtihon va baholash,Ijobiy,Past
+"Apellyatsiya komissiyasi qachon yig'iladi, javob kutmoqdaman!",Imtihon va baholash,Salbiy,Yuqori (shoshilinch)
+"Kontrakt to'lovi bo'yicha ma'lumotnoma kerak edi, qayerdan olaman?",Ma'lumotnoma va hujjatlar,Neytral,Past
+"Stipendiya pulim bu oy tushmadi, sababini tezroq bilishni xohlayman!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+Akademik ta'til olish tartibi va kerakli hujjatlar ro'yxati qanday?,Ma'lumotnoma va hujjatlar,Neytral,Past
+"Ma'lumotnoma (spravka) olish uchun ariza topshirgandim, tayyormi?",Ma'lumotnoma va hujjatlar,Neytral,Past
+"Shartnoma to'lovi muddatini uzaytirish uchun ariza yozmoqchiman, yordam bering.",Ma'lumotnoma va hujjatlar,Neytral,Yuqori (shoshilinch)
+O'qish joyidan ingliz tilida ma'lumotnoma (spravka) olishim kerak.,Ma'lumotnoma va hujjatlar,Neytral,O'rta
+Hujjatlarimni boshqa yo'nalishga ko'chirish (perevod) tartibi qanday?,Ma'lumotnoma va hujjatlar,Neytral,O'rta
+"Spravka berish xizmati juda tez ishlar ekan, bir kunda tayyor bo'ldi, rahmat!",Ma'lumotnoma va hujjatlar,Ijobiy,Past
+"Transkriptimda xato ma'lumot ketib qolgan, zudlik bilan to'g'rilash kerak!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+Yotoqxonaga joylashish uchun qanday hujjatlar talab qilinadi?,Ma'lumotnoma va hujjatlar,Neytral,Past
+"Kontrakt shartnomasini yuklab ololmayapman, tizimda xatolik beryapti.",Ma'lumotnoma va hujjatlar,Salbiy,O'rta
+Dekanatdan ma'lumotnomani muhrlatib olishim kerak edi.,Ma'lumotnoma va hujjatlar,Neytral,Past
+"Мне нужна справка с места учебы для военкомата, как ее получить?",Ma'lumotnoma va hujjatlar,Neytral,O'rta
+"Стипендия не поступила на карту в этом месяце, пожалуйста разберитесь!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+Как оформить академический отпуск и какие документы нужны?,Ma'lumotnoma va hujjatlar,Neytral,Past
+"В моем транскрипте допущена ошибка в фамилии, исправьте срочно!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+"Спасибо, справку подготовили очень быстро и без очередей!",Ma'lumotnoma va hujjatlar,Ijobiy,Past
+Где можно взять договор на оплату контракта?,Ma'lumotnoma va hujjatlar,Neytral,Past
+I need an official enrollment certificate (spravka) for my visa application.,Ma'lumotnoma va hujjatlar,Neytral,O'rta
+"My scholarship payment is delayed this month, please check urgently!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+How can I get my academic transcript from the department?,Ma'lumotnoma va hujjatlar,Neytral,Past
+"There is a typo in my official document, please correct it as soon as possible!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+Thank you for issuing my reference letter so quickly!,Ma'lumotnoma va hujjatlar,Ijobiy,Past
+What documents are required for tuition fee extension?,Ma'lumotnoma va hujjatlar,Neytral,O'rta
+"Talabalik guvohnomasini yo'qotib qo'ydim, yangisini qanday olaman?",Ma'lumotnoma va hujjatlar,Neytral,O'rta
+Hujjatlarni rasmiylashtirishda yordam berganingiz uchun rahmat!,Ma'lumotnoma va hujjatlar,Ijobiy,Past
+"Kontrakt to'lov kvitansiyam tizimda tasdiqlanmayapti, ertaga oxirgi kun!",Ma'lumotnoma va hujjatlar,Salbiy,Yuqori (shoshilinch)
+Diplom ilovasini olish uchun qaysi xonaga murojaat qilaman?,Ma'lumotnoma va hujjatlar,Neytral,Past
+Amaliyot o'tash uchun yo'llanma berishingizni so'rayman.,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+BMI (bitiruv malakaviy ishi) mavzusini qanday va kimga tasdiqlatamiz?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+Kurs ishimni topshirish va himoya qilish muddati qachon tugaydi?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+"Amaliyot rahbarim aloqaga chiqmayapti, hisobotni kimga topshiraman?","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+"BMI himoyasi sanasi yaqinlashdi, lekin taqriz (retsenziya) hali tayyor emas!","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+Kurs ishi bo'yicha metodik qo'llanma va shablonni qayerdan topsam bo'ladi?,"Amaliyot, kurs ishi va BMI",Neytral,Past
+"Ilmiy rahbarim BMI yozishda juda katta yordam berdilar, rahmat!","Amaliyot, kurs ishi va BMI",Ijobiy,Past
+Ishlab chiqarish amaliyoti kundaligini qanday to'ldirish kerak?,"Amaliyot, kurs ishi va BMI",Neytral,Past
+"Amaliyot shartnomasini korxonadan muhrlatib keldim, kimga topshiray?","Amaliyot, kurs ishi va BMI",Neytral,O'rta
+"BMI antiplagiat tekshiruvidan o'tmayapti, tizimda muammo bor!","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+Magistrlik dissertatsiyasi mavzular ro'yxatini yuboring iltimos.,"Amaliyot, kurs ishi va BMI",Neytral,Past
+"Amaliyot o'tash joylari juda yaxshi tashkil etilgan ekan, mamnunman!","Amaliyot, kurs ishi va BMI",Ijobiy,Past
+Когда будет готово направление на производственную практику?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+Где можно скачать шаблон оформления курсовой работы?,"Amaliyot, kurs ishi va BMI",Neytral,Past
+"Мой научный руководитель по ВКР не отвечает уже неделю, защита скоро!","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+Какой процент оригинальности требуется для прохождения антиплагиата дипломной работы?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+Большое спасибо моему руководителю за помощь с курсовым проектом!,"Amaliyot, kurs ishi va BMI",Ijobiy,Past
+"Сроки сдачи отчета по практике горят, а подпись еще не поставили!","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+How do I register my graduation thesis (BMI) topic?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+When is the deadline for submitting the course work?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+My internship supervisor has not signed my report and the deadline is tomorrow!,"Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+Where can I find the template for the internship diary?,"Amaliyot, kurs ishi va BMI",Neytral,Past
+Thank you to my thesis advisor for the great guidance and support!,"Amaliyot, kurs ishi va BMI",Ijobiy,Past
+The anti-plagiarism check for my thesis is failing due to a system error!,"Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+Kurs ishi mavzularini qachon tanlaymiz?,"Amaliyot, kurs ishi va BMI",Neytral,Past
+Amaliyot hisobotini himoya qilish jadvali chiqdimi?,"Amaliyot, kurs ishi va BMI",Neytral,O'rta
+"BMI loyihamni muvaffaqiyatli himoya qildim, kafedraga rahmat!","Amaliyot, kurs ishi va BMI",Ijobiy,Past
+"Kurs ishi bahom tizimga tushmay qoldi, ertaga stipendiya hisoblanadi!","Amaliyot, kurs ishi va BMI",Salbiy,Yuqori (shoshilinch)
+"O'qituvchi darsga o'z vaqtida kelmayapti, chora ko'ringlar!",Shikoyat va takliflar,Salbiy,Yuqori (shoshilinch)
+"Universitet muhiti va o'qitish sifatidan juda mamnunman, rahmat!",Shikoyat va takliflar,Ijobiy,Past
+"Universitetda Wi-Fi ishlamayapti, iltimos to'g'rilang.",Shikoyat va takliflar,Salbiy,O'rta
+"Barcha o'qituvchilarga rahmat, juda zo'r tushuntirishadi!",Shikoyat va takliflar,Ijobiy,Past
+"305-auditoriyada proyektor ishlamayapti, dars o'tish qiyin bo'lyapti.",Shikoyat va takliflar,Salbiy,O'rta
+Kafedra qoshida Python bo'yicha qo'shimcha to'garak ochishni taklif qilaman.,Shikoyat va takliflar,Ijobiy,Past
+"Xonada konditsioner ishlamayapti, juda issiq bo'lib ketdi!",Shikoyat va takliflar,Salbiy,O'rta
+"Kompyuter sinfidagi kompyuterlar juda sekin ishlayapti, yangilash kerak.",Shikoyat va takliflar,Salbiy,O'rta
+"Kafedra mudiri talabalar muammolarini tez hal qilyaptilar, katta rahmat!",Shikoyat va takliflar,Ijobiy,Past
+"Kutubxonada yangi darsliklar yetishmayapti, ko'paytirishni taklif qilaman.",Shikoyat va takliflar,Neytral,Past
+"Kafedra xodimi menga qo'pol muomala qildi, iltimos chora ko'ring!",Shikoyat va takliflar,Salbiy,Yuqori (shoshilinch)
+Talabalar uchun kovorking zona tashkil qilinsa juda zo'r bo'lardi.,Shikoyat va takliflar,Ijobiy,Past
+"В аудитории 204 не работает проектор и интернет, почините пожалуйста.",Shikoyat va takliflar,Salbiy,O'rta
+Огромное спасибо преподавателям кафедры за отличные лекции и поддержку!,Shikoyat va takliflar,Ijobiy,Past
+Предлагаю организовать открытый воркшоп по искусственному интеллекту.,Shikoyat va takliflar,Ijobiy,Past
+"Преподаватель грубо разговаривает со студентами, примите меры срочно!",Shikoyat va takliflar,Salbiy,Yuqori (shoshilinch)
+В компьютерном классе не хватает рабочих мест для всей группы.,Shikoyat va takliflar,Salbiy,O'rta
+"Очень нравится атмосфера на кафедре, всегда готовы помочь!",Shikoyat va takliflar,Ijobiy,Past
+"The Wi-Fi in the main building is not working properly, please fix it.",Shikoyat va takliflar,Salbiy,O'rta
+"Thank you very much, the lectures are super clear and helpful!",Shikoyat va takliflar,Ijobiy,Past
+I suggest creating a student coding club in the department.,Shikoyat va takliflar,Ijobiy,Past
+The teacher is consistently late and cancels classes without notice!,Shikoyat va takliflar,Salbiy,Yuqori (shoshilinch)
+"The projector in room 402 is broken, we cannot see the slides.",Shikoyat va takliflar,Salbiy,O'rta
+"Great support from the department staff, really appreciate it!",Shikoyat va takliflar,Ijobiy,Past
+"Kafedrada tashkil etilgan tadbir juda yuqori saviyada o'tdi, rahmat!",Shikoyat va takliflar,Ijobiy,Past
+"Dars xonalarida partalar yetishmayapti, zudlik bilan hal qiling!",Shikoyat va takliflar,Salbiy,Yuqori (shoshilinch)
+Talabalar murojaatlarini ko'rib chiqish tezligi juda zo'r!,Shikoyat va takliflar,Ijobiy,Past
+Labaratoriya xonasiga yangi jihozlar olib kelishni taklif etaman.,Shikoyat va takliflar,Neytral,Past

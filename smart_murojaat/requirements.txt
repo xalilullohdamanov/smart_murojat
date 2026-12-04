@@ -1,0 +1,5 @@
+pyTelegramBotAPI
+scikit-learn
+pandas
+joblib
+requests
